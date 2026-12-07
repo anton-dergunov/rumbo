@@ -34,7 +34,7 @@
 
 * Gear
 ** Mirrorless Camera
-*** TODO Read manual fully
+*** TODO Read manual fully :phone:download:
 *** TODO Configure custom buttons
 *** TODO Test autofocus modes
 *** TODO Compare electronic and mechanical shutter
@@ -44,15 +44,15 @@
 *** TODO Test stabilization modes
 
 ** Drone
-*** TODO Learn legal flight requirements
+*** TODO Learn legal flight requirements :phone:download:
 *** TODO Practice cinematic movements
 
 * Learning Resources
-** TODO Course "Fundamentals of Photography"
+** TODO Course "Fundamentals of Photography" :video:online:
 https://www.creativelive.com/class/fundamentals-of-photography
-** TODO Video "Understanding Light"
+** TODO Video "Understanding Light" :video:easy:
 https://www.youtube.com/watch?v=VArISvUuyr0
-** TODO Video "Color Theory for Photographers"
+** TODO Video "Color Theory for Photographers" :video:easy:
 https://www.youtube.com/watch?v=UYFGXQlre3M
 
 * Travel Photography
@@ -63,16 +63,16 @@ https://www.youtube.com/watch?v=UYFGXQlre3M
 ** TODO Study documentary-style editing
 
 * Mobile Photography
-** TODO Learn manual camera apps
-** TODO Compare mobile RAW workflows
-** TODO Practice night photography on phone
+** TODO Learn manual camera apps :phone:
+** TODO Compare mobile RAW workflows :phone:
+** TODO Practice night photography on phone :phone:
 ** TODO Create quick editing workflow
 
 * Inspiration
-** TODO Review photography books monthly
+** TODO Review photography books monthly :phone:fun:
 
-** TODO Analyze favorite photographers
-** TODO Build reference mood boards
+** TODO Analyze favorite photographers :phone:fun:
+** TODO Build reference mood boards :phone:fun:
 
 * Printing
 ** TODO Learn print preparation basics

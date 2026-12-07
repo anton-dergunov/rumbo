@@ -14,7 +14,7 @@
 
 ** TODO Batch shallow tasks  :think:micro:
 ** TODO Experiment with calendar blocking
-** TODO Create realistic daily plans
+** TODO Create realistic daily plans :think:
 
 * Knowledge Management
 ** TODO Improve searchability of notes
@@ -24,10 +24,10 @@
 ** TODO Build glossary of technical concepts
 
 * Digital Cleanup
-** TODO Clean old screenshots
+** TODO Clean old screenshots :easy:micro:
 
 ** TODO Organize Downloads directory
-** TODO Remove unused apps
+** TODO Remove unused apps :easy:micro:
 ** TODO Review browser extensions
 ** TODO Consolidate cloud storage
 
@@ -35,7 +35,7 @@
 ** TODO Create reusable blog post template
 ** TODO Publish one technical article monthly
 ** TODO Improve diagram creation workflow
-** TODO Build idea backlog
+** TODO Build idea backlog :think:
 
 * Learning
 ** TODO Create spaced repetition workflow
@@ -55,7 +55,7 @@
 ** TODO Take walking breaks during work
 
 ** TODO Reduce doomscrolling
-** TODO Stretch during long coding sessions
+** TODO Stretch during long coding sessions :standing:micro:easy:
 
 * Notes
 - Systems beat motivation

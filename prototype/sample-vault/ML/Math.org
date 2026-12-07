@@ -1,35 +1,35 @@
 #+TITLE: Math
 
 * Linear Algebra
-** TODO Review eigendecomposition and SVD
+** TODO Review eigendecomposition and SVD :think:
 ** TODO Implement PCA from scratch in NumPy
 ** TODO Study numerical stability issues
 
 * Probability
-** TODO Refresh Bayes theorem intuitions
+** TODO Refresh Bayes theorem intuitions :think:
 ** TODO Work through conditional probability exercises
-** TODO Study entropy and KL divergence
+** TODO Study entropy and KL divergence :think:
 
 * Optimization
-** TODO Understand AdamW in detail
+** TODO Understand AdamW in detail :think:
 
-** TODO Compare SGD vs adaptive optimizers
+** TODO Compare SGD vs adaptive optimizers :think:
 ** TODO Learn trust region optimization basics
 
 * Calculus
 ** TODO Review chain rule for backpropagation
 ** TODO Practice partial derivatives
-** TODO Understand Jacobians and Hessians
+** TODO Understand Jacobians and Hessians :think:
 
 * Information Theory
-** TODO Read introductory material on coding theory
-** TODO Study mutual information applications
-** TODO Explore compression intuition
+** TODO Read introductory material on coding theory :phone:think:
+** TODO Study mutual information applications :think:
+** TODO Explore compression intuition :think:
 
 * Geometry
 
-** TODO Learn intuition for manifolds
-** TODO Understand cosine similarity geometrically
+** TODO Learn intuition for manifolds :think:
+** TODO Understand cosine similarity geometrically :think:
 ** TODO Explore high-dimensional spaces
 
 * Mathematical Notes
@@ -45,13 +45,13 @@
 - Correlation
 
 * Reading
-** TODO Book "Mathematics for Machine Learning"
-** TODO Book "Linear Algebra Done Right"
-** TODO Video series by 3Blue1Brown
+** TODO Book "Mathematics for Machine Learning" :phone:
+** TODO Book "Linear Algebra Done Right" :phone:
+** TODO Video series by 3Blue1Brown :video:
 
 * Problem Solving
 
-** NEXT Solve one math problem daily
+** NEXT Solve one math problem daily :standing:think:phone:
 
 SCHEDULED: <2026-05-21 Thu +1d>
 ** TODO Create spaced repetition deck for formulas

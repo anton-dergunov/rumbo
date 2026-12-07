@@ -2,24 +2,24 @@
 
 * Flat
 ** TODO Fix the dripping kitchen tap
-** TODO Replace the hallway light bulbs
-** TODO Descale the kettle
+** TODO Replace the hallway light bulbs :phone:micro:online:
+** TODO Descale the kettle :easy:micro:
 ** WAIT Wait for the landlord's reply about the radiator
 
 * Purchases
-** TODO Buy a decent desk lamp
-** TODO Replace the worn-out doormat
+** TODO Buy a decent desk lamp :phone:micro:online:
+** TODO Replace the worn-out doormat :phone:micro:online:
 ** MAYB Look at standing-desk converters
 
 * Admin
 
-** NEXT Renew the home insurance before it lapses
-** TODO File the utility statements
-** TODO Cancel the unused streaming subscription
+** NEXT Renew the home insurance before it lapses :phone:micro:online:
+** TODO File the utility statements :easy:micro:
+** TODO Cancel the unused streaming subscription :phone:micro:online:
 
 * Bicycle
 ** TODO Service the gears
-** TODO Buy a stronger lock
+** TODO Buy a stronger lock :phone:micro:online:
 
 * Notes
 - Errands here are done once and then deleted

@@ -7,7 +7,7 @@
 
 * LLM Systems
 ** TODO Study evaluation frameworks for LLM agents
-** TODO Understand prompt caching strategies
+** TODO Understand prompt caching strategies :think:
 ** TODO Research memory architectures for agents
 
 * Engineering Skills

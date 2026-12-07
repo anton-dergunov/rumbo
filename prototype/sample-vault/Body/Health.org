@@ -1,16 +1,16 @@
 #+TITLE: Health
 
 * Fitness
-** TODO Walk at least 8k steps daily
+** TODO Walk at least 8k steps daily :standing:audio:easy:
 ** TODO Resume strength training
 ** TODO Improve mobility routine
-** TODO Stretch after long coding sessions
+** TODO Stretch after long coding sessions :standing:micro:easy:
 ** TODO Improve posture while working
 
 * Nutrition
 ** TODO Meal prep on weekends
 ** TODO Reduce sugary snacks
-** TODO Drink more water
+** TODO Drink more water :standing:micro:easy:
 ** TODO Learn simple healthy recipes
 ** TODO Track caffeine intake
 
@@ -23,19 +23,19 @@
 * Mental Health
 ** TODO Reduce information overload
 ** TODO Schedule regular breaks
-** TODO Spend more time outdoors
-** TODO Practice mindfulness occasionally
+** TODO Spend more time outdoors :standing:audio:easy:
+** TODO Practice mindfulness occasionally :standing:audio:easy:
 
 * Medical
 ** TODO Schedule routine health check
-** TODO Book dental appointment
-** TODO Replace old desk chair
+** TODO Book dental appointment :phone:micro:online:
+** TODO Replace old desk chair :phone:micro:online:
 ** TODO Review ergonomic desk setup
 
 * Sports
 ** TODO Try swimming again
 ** TODO Explore indoor climbing
-** TODO Continue regular walking habit
+** TODO Continue regular walking habit :standing:audio:easy:
 
 * Notes
 - Energy management affects productivity

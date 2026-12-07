@@ -1,14 +1,14 @@
 #+TITLE: Statistics
 
 * Core Concepts
-** TODO Review hypothesis testing
-** TODO Understand confidence intervals deeply
+** TODO Review hypothesis testing :think:
+** TODO Understand confidence intervals deeply :think:
 ** TODO Study statistical power
 
 * Experimentation
 ** TODO Learn CUPED adjustment
-** TODO Compare Bayesian and frequentist approaches
-** TODO Understand sequential testing pitfalls
+** TODO Compare Bayesian and frequentist approaches :think:
+** TODO Understand sequential testing pitfalls :think:
 
 * Practical ML Statistics
 ** TODO Calibration metrics for classifiers
@@ -18,14 +18,14 @@
 ** TODO Offline vs online evaluation
 
 * Causal Inference
-** TODO Introductory material on causal graphs
-** TODO Study Simpson's paradox
+** TODO Introductory material on causal graphs :phone:think:
+** TODO Study Simpson's paradox :think:
 ** TODO Learn basics of uplift modeling
 
 * Time Series
-** TODO Study stationarity
-** TODO Review ARIMA intuition
-** TODO Understand forecasting evaluation
+** TODO Study stationarity :think:
+** TODO Review ARIMA intuition :think:
+** TODO Understand forecasting evaluation :think:
 
 * Data Quality
 ** TODO Create checklist for dataset validation
@@ -33,9 +33,9 @@
 ** TODO Detect leakage in ML datasets
 
 * Reading
-** TODO Book "Practical Statistics for Data Scientists"
-** TODO Book "Causal Inference: The Mixtape"
-** TODO Watch lectures on statistical learning
+** TODO Book "Practical Statistics for Data Scientists" :phone:
+** TODO Book "Causal Inference: The Mixtape" :phone:download:
+** TODO Watch lectures on statistical learning :video:easy:
 
 * Notes
 - Most practical problems are data quality problems.

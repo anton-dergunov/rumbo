@@ -1369,6 +1369,318 @@ hr {
   grid-row: 1;
 }
 
+/* ------------------------------------------------------------ situations */
+
+/* Rows: the state shape sits in a fixed slot before the title; wrapped lines hang under the text. */
+.ag-title.with-state {
+  padding-left: 20px;
+  text-indent: -20px;
+}
+.ag-title.with-state > .glyph {
+  margin-right: 10px;
+  vertical-align: 0;
+}
+.tag.hit {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.row-mark .ms {
+  font-size: 17px;
+  color: var(--ink-4);
+}
+.sit-sum {
+  margin: 10px 8px 4px;
+  font: 13px var(--font-ui);
+  color: var(--ink-3);
+}
+.sit-sum-hint::after {
+  content: " · ";
+}
+.sit-any {
+  margin-top: 22px;
+}
+.sit-any-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  margin: 0;
+  padding: 4px 8px;
+  border-top: 1px solid var(--rule);
+  font: 600 12px var(--font-ui);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink-3);
+}
+.sit-any-head .ms {
+  font-size: 17px;
+  color: var(--ink-4);
+}
+.sit-any-head .n {
+  font: 500 12px var(--font-ui);
+  letter-spacing: 0;
+  color: var(--ink-4);
+}
+
+/* The picker: "Where are you?" and a large card per situation. */
+.sit-ask {
+  margin: 14px 6px 16px;
+  font: 600 22px/1.3 var(--font-read);
+  color: var(--ink);
+}
+.size-phone .sit-ask {
+  margin: 8px 4px 12px;
+  font-size: 20px;
+}
+.sit-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.size-phone .sit-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.sit-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-height: 116px;
+  padding: 14px 14px 16px;
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.sit-card:active {
+  background: var(--select);
+}
+.sit-card.last {
+  border-color: var(--accent);
+}
+.sc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 8px;
+}
+.sc-ic.ms {
+  font-size: 28px;
+  color: var(--accent);
+}
+.sc-n {
+  font: 600 15px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+.sc-name {
+  font: 600 17px/1.25 var(--font-read);
+  color: var(--ink);
+}
+.sc-hint {
+  font: 13px/1.35 var(--font-ui);
+  color: var(--ink-3);
+}
+.sit-card.none {
+  background: transparent;
+  box-shadow: none;
+  border-color: var(--rule);
+}
+.sit-card.none.last {
+  border-color: var(--accent);
+}
+.sit-card.none .sc-ic,
+.sit-card.none .sc-name {
+  color: var(--ink-3);
+}
+
+/* The list's title as a switcher (picker). */
+.view-title.sit-switch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin: -8px 0;
+  padding: 0 6px 0 0;
+  border-radius: 10px;
+  -webkit-tap-highlight-color: transparent;
+  max-width: 100%;
+}
+.view-title.sit-switch .t {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.view-title.sit-switch:active {
+  background: var(--sunk);
+}
+.view-title.sit-switch .sw-ic {
+  margin: 0 0 0 2px;
+  font-size: 22px;
+  color: var(--ink-3);
+  vertical-align: 0;
+}
+.titlebar:has(.sit-switch) {
+  align-items: center;
+}
+.sit-hint {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.size-phone .sit-hint {
+  display: none;
+}
+
+/* Situations as rows: the sheet, and the picker's switcher (a popover under the title). */
+.sit-rows {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 0;
+}
+.sit-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.sit-row:active {
+  background: var(--sunk);
+}
+.sit-row.on {
+  background: var(--select);
+}
+.sr-ic {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--accent);
+}
+.sr-ic .ms {
+  font-size: 22px;
+}
+.sr-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sr-name {
+  font: 600 15.5px/1.3 var(--font-ui);
+  color: var(--ink);
+}
+.sr-hint {
+  font: 13px/1.35 var(--font-ui);
+  color: var(--ink-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sr-n {
+  min-width: 2ch;
+  text-align: right;
+  font: 500 14px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+.sit-rows.compact .sit-row {
+  min-height: 48px;
+  padding: 5px 10px;
+}
+.sit-rows.compact .sr-ic {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+.sit-rows.compact .sr-ic .ms {
+  font-size: 20px;
+}
+.sit-rows.compact .sr-hint {
+  display: none;
+}
+.sheet.sit-pop {
+  left: 14px;
+  right: auto;
+  width: min(360px, calc(100% - 28px));
+}
+.size-phone .sheet.sit-pop {
+  left: 0;
+  width: 100%;
+}
+.nav-rail .sheet.sit-pop {
+  left: 78px;
+}
+.sit-open .ms {
+  color: var(--accent);
+}
+
+/* The chip strip over the list (chips): sideways on a phone, wrapped on a tablet. */
+.sit-chips {
+  flex: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--rule-soft);
+  background: var(--bg);
+}
+.sit-chips::-webkit-scrollbar {
+  display: none;
+}
+.sit-chips-in {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 10px 12px;
+}
+.size-phone .sit-chips-in {
+  flex-wrap: nowrap;
+  width: max-content;
+  max-width: none;
+}
+.sit-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 14px 0 11px;
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  background: var(--surface);
+  font: 500 14.5px var(--font-ui);
+  color: var(--ink-2);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.sit-chip .ms {
+  font-size: 20px;
+  color: var(--accent);
+}
+.ch-n {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+.sit-chip.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.sit-chip.on .ms,
+.sit-chip.on .ch-n {
+  color: var(--on-accent);
+}
+
 /* ------------------------------------------------------------ harness (prototype only) */
 
 #harness {

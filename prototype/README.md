@@ -6,8 +6,8 @@ toolbar in the bottom-right corner switches between them; it is part of the prot
 
 ## Layout
 
-There is one navigation list: **Views** first, then the vault's folders and files. Only the
-Agenda view exists so far; calendar and situation views will join it. The main area shows one thing
+There is one navigation list: **Views** first, then the vault's folders and files. The views are
+Agenda and Situations; a calendar will join them. The main area shows one thing
 at a time, either a view or a file. How the list appears depends on the width:
 
 | Width | Navigation |
@@ -32,6 +32,8 @@ Every switch is mirrored in the URL, so any combination can be bookmarked.
 | Tablet nav | `nav`   | `rail` · `drawer` (see the table above) |
 | Data       | `data`  | `real` vault · `sample` synthetic vault in `sample-vault/` |
 | Edit       | `edit`  | how editing is entered: `mode` (edit toggle) · `press` (long-press) · `swipe`; see "Editing" below |
+| Situations | `situi` | how a situation is chosen: `picker` (a page of cards) · `chips` · `sheet`; see "Situations" below |
+| Standing   | `standing` | tasks tagged `:standing:`: `group` (their own group at the end) · `mark` (a mark in the right margin) |
 
 With `data=sample` the toolbar also has **Sample · reset**, which throws away every edit to the sample.
 
@@ -62,7 +64,19 @@ With `data=sample` the toolbar also has **Sample · reset**, which throws away e
 - **Rows:** no state mark and no **A** where the section already says it. Tapping a row shows its notes, and "Open in …" jumps to the task in its file.
 - **List / By file:** groups the same rows under their files (URL key `group`).
 
-**Editing** (file view only, never the agenda)
+**Situations**
+
+A situation is a saved tag search from `workspace.org` (`ps/situations`), named by circumstance: "On foot", "Screen in hand, offline". Its page lists the open tasks it matches, as Emacs's `C-c p S <key>` does: tags inherited from `#+FILETAGS` and parent headings, priority A first, then file order. The rows are the agenda's, with the state shape before the title and the tags the situation asks for drawn a little stronger. List / By file works here too. The `situi` switch picks how a situation is chosen:
+
+| `situi` | Way in |
+|---|---|
+| `picker` | "Situations" in the views list opens "Where are you?": a large card per situation with its icon, name, hint and count; the last one opened is outlined. A card opens its list. There the title is a ▾ switcher that lists the situations, so another one is a tap away without going back. Back returns to the cards. |
+| `chips` | "Situations" opens the last situation, with a strip of chips over the list (icon, name, count): sideways on a phone, wrapped on a tablet. Tapping a chip swaps the list. |
+| `sheet` | "Situations", or the button in the agenda's and the situation's header, opens a "Where are you?" sheet with a row per situation (icon, name, hint, count). Picking one opens its list. |
+
+Tasks tagged `:standing:` (repeatable, never done) are drawn per the `standing` switch when the vault's context tags define `standing`. The sample vault tags about 150 of its tasks, so its lists are as long as the real vault's will be.
+
+**Editing** (file view only, never the agenda or the situations)
 
 A plain tap still only opens or closes notes. Editing always starts with a deliberate gesture, and
 the `edit` switch picks which one, so they can be compared on the devices:
@@ -83,7 +97,8 @@ In every variant, right-clicking a row opens the action menu, and ⌘Z / Ctrl-Z 
 - **Saving:** each edit is saved at once, and only to the sample vault's working copy. If the file changed on disk since it was read, the edit is applied again to the new text; if its heading is gone, the file is reloaded and the toast says so. With `data=real`, edits stay on the page and are never written.
 
 **Other URL keys**
-- `view`: `agenda` or `file`.
+- `view`: `agenda`, `situations` or `file`.
+- `sit`: the open situation's key (with `view=situations`); none on the picker's cards.
 - `file`: vault-relative path.
 - `focus`: id of the focused section.
 - `fold`: `overview` / `tasks` / `all`.

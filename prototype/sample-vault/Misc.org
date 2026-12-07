@@ -11,8 +11,8 @@
 - https://architecturenotes.co/
 
 * Books
-** TODO Read more fiction regularly
-** TODO Find books on creativity and design
+** TODO Read more fiction regularly :phone:fun:easy:
+** TODO Find books on creativity and design :phone:fun:easy:
 
 * Productivity
 ** TODO Simplify recurring task management
@@ -21,13 +21,13 @@
 ** TODO Improve weekly review process
 
 * Home
-** TODO Organize cables and chargers
-** TODO Reduce unused electronics
+** TODO Organize cables and chargers :easy:micro:
+** TODO Reduce unused electronics :phone:micro:online:
 ** TODO Create backup inventory
 
 * Health
 ** TODO Improve sleep consistency
-** TODO Stretch daily
+** TODO Stretch daily :standing:micro:easy:
 ** TODO Reduce screen time before sleep
 
 * Fun Projects
@@ -44,6 +44,6 @@
 * Someday Ideas
 ** TODO Test 
 SCHEDULED: <2026-06-14 Sun 20:00-21:00>
-** MAYB Learn basic music theory
+** MAYB Learn basic music theory :phone:fun:easy:
 ** MAYB Try watercolor painting
 ** MAYB Build small home server

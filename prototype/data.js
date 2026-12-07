@@ -3,6 +3,7 @@
 import { parseOrg, agendaSections, countSubtree, OPEN_STATES } from "./org.js";
 import { plainText } from "./inline.js";
 import { parseWorkspace, sortFolders } from "./workspace.js";
+import { situationItems } from "./situations.js";
 
 async function get(url, kind) {
   const res = await fetch(url);
@@ -45,6 +46,7 @@ export function rebuildFile(model, path, text, version) {
   Object.assign(file, fresh);
   for (const h of file.doc.headings) model.headingById.set(h.id, { file, heading: h });
   model.agenda = agendaSections(model.files);
+  model.sitCache.clear();
   return file;
 }
 
@@ -86,6 +88,16 @@ export async function loadVault(data) {
     files,
     folders,
     agenda: agendaSections(files),
+    // The situations of workspace.org (situations.js); each one's tasks are worked out when first
+    // asked for and kept until a file changes.
+    situations: ws.situations,
+    sitCache: new Map(),
+    situation(key) {
+      const sit = this.situations.find((s) => s.key === key);
+      if (!sit) return null;
+      if (!this.sitCache.has(key)) this.sitCache.set(key, { sit, ...situationItems(this.files, sit) });
+      return this.sitCache.get(key);
+    },
     headingById,
     byPath: new Map(files.map((f) => [f.path, f])),
     findFile(ref) {

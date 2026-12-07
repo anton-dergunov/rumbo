@@ -3,7 +3,7 @@
 * Financial Planning
 ** TODO Create 12-month emergency fund target
 ** TODO Estimate monthly recurring expenses
-** TODO Review annual subscriptions
+** TODO Review annual subscriptions :phone:micro:online:
 ** TODO Compare long-term investment approaches
 
 * Budget Categories
@@ -25,21 +25,21 @@
 * Investing
 
 ** TODO Read about index fund strategies :finance:
-** TODO Understand tax-efficient investing accounts
+** TODO Understand tax-efficient investing accounts :think:
 ** TODO Compare investment platforms
 ** MAYB Learn more about bond allocation
 
 * Career and Compensation
-** TODO Research compensation trends for ML engineers
-** TODO Understand equity compensation basics
-** TODO Learn negotiation strategies for senior roles
+** TODO Research compensation trends for ML engineers :phone:online:
+** TODO Understand equity compensation basics :think:phone:online:
+** TODO Learn negotiation strategies for senior roles :phone:online:
 
 * Expense Tracking
 ** NEXT Create simple monthly review template
 SCHEDULED: <2026-05-25 Mon>
 ** TODO Categorize historical expenses
 
-** TODO Reduce unused subscriptions
+** TODO Reduce unused subscriptions :phone:micro:online:
 
 * Long-Term Goals
 ** TODO Save for extended travel period
@@ -47,9 +47,9 @@ SCHEDULED: <2026-05-25 Mon>
 ** TODO Create hardware replacement budget
 
 * Reading
-** TODO Book "The Psychology of Money"
-** TODO Book "I Will Teach You To Be Rich"
-** TODO Article "Index Funds for Beginners"
+** TODO Book "The Psychology of Money" :phone:
+** TODO Book "I Will Teach You To Be Rich" :phone:
+** TODO Article "Index Funds for Beginners" :phone:download:
 
 * Notes
 - Simplicity is more sustainable than optimization.

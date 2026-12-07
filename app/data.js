@@ -4,6 +4,7 @@
 import { parseOrg, agendaSections, countSubtree, OPEN_STATES } from "./org.js";
 import { iconKey, parseIconFile } from "./icon-keys.js";
 import { parseWorkspace, sortFolders } from "./workspace.js";
+import { situationItems } from "./situations.js";
 import { isIncluded } from "./vault-files.js";
 import { countSpacing } from "./spacing.js";
 
@@ -50,6 +51,7 @@ export function rebuildFile(model, path, text, version) {
   Object.assign(file, fresh);
   for (const h of file.doc.headings) model.headingById.set(h.id, { file, heading: h });
   model.agenda = agendaSections(model.files);
+  model.sitCache.clear();
   return file;
 }
 
@@ -93,6 +95,16 @@ export function buildModel(records, { name = "Plans" } = {}) {
     files,
     folders,
     agenda: agendaSections(files),
+    // The situations of workspace.org (situations.js); each one's tasks are worked out when first
+    // asked for and kept until a file changes.
+    situations: ws.situations,
+    sitCache: new Map(),
+    situation(key) {
+      const sit = this.situations.find((s) => s.key === key);
+      if (!sit) return null;
+      if (!this.sitCache.has(key)) this.sitCache.set(key, { sit, ...situationItems(this.files, sit) });
+      return this.sitCache.get(key);
+    },
     // The blank-line rule for new seams, counted from the vault's own files (spacing.js): the vault is the setting.
     spacing: countSpacing(files.map((f) => f.doc)),
     headingById,

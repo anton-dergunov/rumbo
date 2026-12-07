@@ -1,12 +1,31 @@
 // Read the viewer's settings out of the vault's own workspace.org, so Emacs and the viewer share
-// one source: file icons, folder icons, whole-folder icons, the folder order and the tag meanings.
-// Only the literal forms workspace.org uses are understood; anything else is ignored.
+// one source: file icons, folder icons, whole-folder icons, the folder order, the context tags
+// (their meanings and kinds) and the situations. Only the literal forms workspace.org uses are
+// understood; anything else is ignored.
 
+/** Drop `;` comments, but not a `;` inside a string (or the character `?;`). */
 function stripComments(src) {
-  return src
-    .split("\n")
-    .map((l) => l.replace(/;.*$/, ""))
-    .join("\n");
+  let out = "";
+  let inStr = false;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (inStr) {
+      out += c;
+      if (c === "\\") out += src[++i] ?? "";
+      else if (c === '"') inStr = false;
+    } else if (c === '"') {
+      inStr = true;
+      out += c;
+    } else if (c === "?" && i + 1 < src.length) {
+      // A character literal: ?a, ?\; or ?\" never starts a string or a comment.
+      out += c + src[++i];
+      if (src[i] === "\\" && i + 1 < src.length) out += src[++i];
+    } else if (c === ";") {
+      while (i < src.length && src[i] !== "\n") i++;
+      if (i < src.length) out += "\n";
+    } else out += c;
+  }
+  return out;
 }
 
 function lispBlocks(text) {
@@ -41,6 +60,31 @@ function formAfter(src, head) {
   return sexpAt(src, open);
 }
 
+/** The entries of the quoted list set to `name` (`(setq name '((…) (…)))`), each as its source. */
+function listEntries(src, name) {
+  const at = src.search(new RegExp(`\\bsetq\\s+${name.replace(/[/]/g, "\\/")}\\s`));
+  if (at < 0) return [];
+  const q = src.indexOf("'(", at);
+  if (q < 0) return [];
+  const list = sexpAt(src, q + 1);
+  const out = [];
+  for (let i = 1; i < list.length - 1; i++) {
+    if (list[i] !== "(") continue;
+    const entry = sexpAt(list, i);
+    if (!entry) break;
+    out.push(entry);
+    i += entry.length - 1;
+  }
+  return out;
+}
+
+/** A plist's string values: `(:name "audio" :means "…")` → {name: "audio", means: "…"}. */
+function plistStrings(entry) {
+  const out = {};
+  for (const m of entry.matchAll(/:([\w-]+)\s+"((?:[^"\\]|\\.)*)"/g)) out[m[1]] = m[2].replace(/\\(.)/g, "$1");
+  return out;
+}
+
 function pairs(form) {
   const map = {};
   for (const m of form.matchAll(/\(\s*"([^"]+)"\s*\.\s*"([^"]+)"\s*\)/g)) map[m[1]] = m[2];
@@ -67,14 +111,23 @@ export function parseWorkspace(text) {
     order = rest < 0 ? { head: tokens, tail: [] } : { head: tokens.slice(0, rest), tail: tokens.slice(rest + 1) };
   }
 
+  // ps/context-tags: (:name "audio" :key ?a :kind "affordance" :means "…"), in the order written.
   const tags = {};
-  for (const m of src.matchAll(/\(:name\s+"([^"]+)"([\s\S]*?)\)/g)) {
-    const means = /:means\s+"((?:[^"\\]|\\.)*)"/.exec(m[2]);
-    const kind = /:kind\s+"([^"]+)"/.exec(m[2]);
-    if (means) tags[m[1]] = { means: means[1], kind: kind ? kind[1] : "" };
+  for (const entry of listEntries(src, "ps/context-tags")) {
+    const p = plistStrings(entry);
+    if (p.name) tags[p.name] = { means: p.means || "", kind: p.kind || "" };
   }
 
-  return { fileIcons, folderIcons, folderContentIcons, order, tags };
+  // ps/situations: (:key "m" :name "A spare minute" :hint "…" :icon "…" :query "think|micro").
+  // As in Emacs, an entry without a key or a query is dropped.
+  const situations = [];
+  for (const entry of listEntries(src, "ps/situations")) {
+    const p = plistStrings(entry);
+    if (!p.key || !p.query) continue;
+    situations.push({ key: p.key, name: p.name || p.key, hint: p.hint || "", icon: p.icon || "", query: p.query });
+  }
+
+  return { fileIcons, folderIcons, folderContentIcons, order, tags, situations };
 }
 
 /** Sort folder names the way the Emacs file tree does: pinned head, alphabetical middle, pinned tail. */

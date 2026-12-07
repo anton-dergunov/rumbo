@@ -10,6 +10,7 @@ import { state, update, canGoBack, canGoForward } from "./state.js";
 import { renderNav, renderRail } from "./tree.js";
 import { renderOutline, foldControl, contentsButton, crumbTrail, focusedHeading, renderContents, closeBtn, editToggle } from "./outline.js";
 import { renderAgenda, agendaTools } from "./agenda.js";
+import { renderSituation, situationTools, shownSit, chipStrip, sitSheet, sitButton } from "./situation.js";
 
 const THEMES = [
   ["paper", "Paper", "Warm, serif text"],
@@ -47,8 +48,8 @@ export function sizeClass(width) {
   return "wide";
 }
 
-function pane(cls, head, body, scrollKey) {
-  return h("section", { class: `pane ${cls}` }, h("header", { class: "pane-head" }, head), h("div", { class: "pane-scroll", "data-scroll": scrollKey }, body));
+function pane(cls, head, body, scrollKey, sub = null) {
+  return h("section", { class: `pane ${cls}` }, h("header", { class: "pane-head" }, head), sub, h("div", { class: "pane-scroll", "data-scroll": scrollKey }, body));
 }
 
 /** Back and forward through the places visited (files, sections, views). Hidden until there is history. */
@@ -82,7 +83,14 @@ function filePane(model, menu) {
   return pane("file-pane", head, renderOutline(file), `file:${file.path}:${state.focus || ""}`);
 }
 
-const agendaPane = (model, menu) => pane("agenda-pane", [menu, historyBtns(), agendaTools()], renderAgenda(model), "agenda");
+const agendaPane = (model, menu) =>
+  pane("agenda-pane", [menu, historyBtns(), agendaTools(), state.situi === "sheet" && model.situations.length ? sitButton() : null], renderAgenda(model), "agenda");
+
+function situationPane(model, menu) {
+  const key = shownSit(model);
+  const sub = state.situi === "chips" ? chipStrip(model) : null;
+  return pane("agenda-pane sit-pane", [menu, historyBtns(), situationTools(model)], renderSituation(model), key ? `sit:${key}` : "sits", sub);
+}
 
 function overlay(content) {
   return h("div", { class: "overlay", onclick: (e) => e.target === e.currentTarget && update({ sheet: null, drawer: false }) }, content);
@@ -106,7 +114,8 @@ export function renderShell(model, width) {
   if (mode === "rail") app.append(h("section", { class: "pane rail-pane" }, h("div", { class: "pane-scroll", "data-scroll": "rail" }, renderRail(model))));
 
   const menu = mode === "drawer" ? menuBtn() : null;
-  app.append(h("div", { class: "main" }, state.view === "file" ? filePane(model, menu) : agendaPane(model, menu)));
+  const main = state.view === "file" ? filePane(model, menu) : state.view === "situations" ? situationPane(model, menu) : agendaPane(model, menu);
+  app.append(h("div", { class: "main" }, main));
 
   if (state.drawer) {
     app.append(
@@ -123,6 +132,7 @@ export function renderShell(model, width) {
   const file = model.byPath.get(state.file);
   if (state.sheet === "contents" && file && state.view === "file") app.append(overlay(renderContents(file)));
   if (state.sheet === "settings") app.append(overlay(settingsSheet()));
+  if (state.sheet === "sits") app.append(overlay(sitSheet(model)));
   if (state.sheet === "legend") {
     app.append(overlay(h("div", { class: "sheet legend-sheet" }, h("div", { class: "sheet-head" }, h("strong", null, "Marks"), h("span", { class: "muted" }), closeBtn()), h("div", { class: "sheet-body" }, legend()))));
   }

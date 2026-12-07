@@ -75,7 +75,7 @@ Discussion:
 
 * General Preparation
 
-** TODO Refresh probability and statistics
+** TODO Refresh probability and statistics :think:
 ** TODO Practice explaining trade-offs clearly
 ** TODO Prepare STAR-format behavioural answers
 ** TODO Review PyTorch tensor operations

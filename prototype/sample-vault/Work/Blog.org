@@ -59,9 +59,9 @@ Current blockers:
 ** TODO Analyze popular engineering posts on Hacker News
 
 * Technical Content Ideas
-** TODO Article "Practical Embedding Systems for Small Projects"
-** TODO Article "Evaluation Strategies for RAG Systems"
-** TODO Article "Why Personal Knowledge Systems Matter for Engineers"
+** TODO Article "Practical Embedding Systems for Small Projects" :phone:download:
+** TODO Article "Evaluation Strategies for RAG Systems" :phone:download:
+** TODO Article "Why Personal Knowledge Systems Matter for Engineers" :phone:download:
 ** TODO Compare vector databases for hobby projects
 ** TODO Write about failure modes in LLM agents
 

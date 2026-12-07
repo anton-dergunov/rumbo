@@ -5,7 +5,7 @@ import { h } from "./ui.js";
 import { state, update, VARIANTS, LABELS } from "./state.js";
 import { resetSample } from "./edits.js";
 
-const NAMES = { frame: "Frame", theme: "Theme", nav: "Tablet nav", data: "Data", edit: "Edit" };
+const NAMES = { frame: "Frame", theme: "Theme", nav: "Tablet nav", data: "Data", edit: "Edit", situi: "Situations", standing: "Standing" };
 
 function cycle(key, dir) {
   const list = VARIANTS[key];

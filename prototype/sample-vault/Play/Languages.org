@@ -3,12 +3,12 @@
 #+TITLE: Languages
 
 * Spanish
-** TODO Practice listening daily  :audio:easy:
-** TODO Review common verb conjugations  :phone:micro:
+** TODO Practice listening daily  :audio:easy:standing:
+** TODO Review common verb conjugations  :phone:micro:think:
 ** TODO Build vocabulary deck  :phone:easy:fun:
 ** TODO Watch beginner podcasts  :video:online:
-** TODO Read simple news articles
-** TODO Practice shadowing exercises
+** TODO Read simple news articles :phone:fun:online:
+** TODO Practice shadowing exercises :audio:fun:
 
 * Japanese
 ** TODO Learn hiragana thoroughly
@@ -21,29 +21,29 @@
 
 * Language Learning Workflow
 ** TODO Create capture workflow for unknown words
-** TODO Export highlights from reading apps
+** TODO Export highlights from reading apps :phone:micro:
 ** TODO Build spaced repetition process
-** TODO Track weekly vocabulary progress
+** TODO Track weekly vocabulary progress :phone:micro:
 
 * Resources
 ** Spanish
-*** TODO Podcast "Coffee Break Spanish"
-*** TODO YouTube "Dreaming Spanish"
-*** TODO Read graded readers
+*** TODO Podcast "Coffee Break Spanish" :audio:easy:
+*** TODO YouTube "Dreaming Spanish" :video:online:
+*** TODO Read graded readers :phone:fun:
 
 ** Japanese
-*** TODO Learn with NHK Easy News
+*** TODO Learn with NHK Easy News :phone:fun:online:
 *** TODO Review Genki exercises
-*** TODO Practice writing kana daily
+*** TODO Practice writing kana daily :standing:think:phone:
 
 * Speaking Practice
-** TODO Practice describing daily routine
-** TODO Record short speaking clips
+** TODO Practice describing daily routine :audio:fun:
+** TODO Record short speaking clips :audio:fun:
 ** TODO Improve pronunciation consistency
 
 * Reading
-** TODO Read short stories
-** TODO Highlight unknown expressions
+** TODO Read short stories :phone:fun:
+** TODO Highlight unknown expressions :phone:micro:
 ** TODO Create summary notes for grammar
 
 * Notes

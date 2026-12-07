@@ -9,7 +9,7 @@
 * Weekly
 ** NEXT Weekly review every Friday afternoon
 ** TODO Clear the inbox down to zero
-** TODO Plan the week's focus on Sunday evening
+** TODO Plan the week's focus on Sunday evening :think:
 
 * Tracking
 

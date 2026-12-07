@@ -1,6 +1,7 @@
 // Entry point: load the vault, wire actions, and redraw on every state change.
 
-import { state, readUrl, setRenderer, update, actions, restoreFromUrl, FRAMES } from "./state.js";
+import { state, readUrl, setRenderer, update, actions, restoreFromUrl, FRAMES, rememberSit } from "./state.js";
+import { openSituations } from "./situation.js";
 import { loadVault } from "./data.js";
 import { setModel, h } from "./ui.js";
 import { setOutlineModel, reveal } from "./outline.js";
@@ -90,10 +91,16 @@ function render() {
   for (const el of viewport.querySelectorAll("[data-scroll]")) {
     if (scrolls.has(el.dataset.scroll)) el.scrollTop = scrolls.get(el.dataset.scroll);
   }
+  // The chip strip scrolls sideways on a phone: keep the open situation's chip in sight.
+  appRoot.querySelector(".sit-chips .sit-chip.on")?.scrollIntoView({ block: "nearest", inline: "center" });
 }
 
-actions.openFile = (path) => update({ view: "file", file: path, focus: null, drawer: false, sheet: null });
-actions.openView = (view) => update({ view, focus: null, drawer: false, sheet: null });
+actions.openFile = (path) => update({ view: "file", file: path, focus: null, sit: null, drawer: false, sheet: null });
+actions.openView = (view) => (view === "situations" ? openSituations(model) : update({ view, focus: null, sit: null, drawer: false, sheet: null }));
+actions.openSituation = (key) => {
+  rememberSit(key);
+  update({ view: "situations", sit: key, focus: null, drawer: false, sheet: null });
+};
 
 actions.reveal = (id) => reveal(id);
 

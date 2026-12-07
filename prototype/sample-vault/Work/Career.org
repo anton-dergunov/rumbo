@@ -43,7 +43,7 @@ Waiting for architecture comments.
 ** Systems Design
 *** TODO Practice designing scalable ML systems
 *** TODO Study event-driven architectures
-*** TODO Understand GPU scheduling basics
+*** TODO Understand GPU scheduling basics :think:
 *** Multi-region deployment
 **** TODO Read about failover strategies
 **** TODO Compare cloud provider offerings
@@ -90,8 +90,8 @@ SCHEDULED: <2026-05-21 Thu +1w>
 ** TODO Improve understanding of multimodal systems
 ** Interesting Topics
 *** World Models
-**** TODO Read introductory papers
-**** TODO Understand planning approaches
+**** TODO Read introductory papers :phone:think:
+**** TODO Understand planning approaches :think:
 *** Agents
 **** TODO Compare memory architectures
 **** TODO Evaluate tool calling approaches
@@ -119,12 +119,12 @@ SCHEDULED: <2026-05-21 Thu +1w>
 ** TODO Create consistent screenshot style
 ** TODO Prepare architecture diagrams
 ** Blog Topics
-*** TODO "Lessons from building long-term systems"
-*** TODO "Evaluating AI systems in practice"
-*** TODO "How engineers accumulate knowledge"
+*** TODO "Lessons from building long-term systems" :phone:
+*** TODO "Evaluating AI systems in practice" :phone:
+*** TODO "How engineers accumulate knowledge" :phone:
 
 * Time Management
-** TODO Reduce context switching
+** TODO Reduce context switching :think:
 ** TODO Create stronger weekly planning habit
 ** TODO Protect deep work blocks
 ** Daily Structure
@@ -158,7 +158,7 @@ Need to focus more on:
 * Long-Term Goals
 ** TODO Become stronger at technical strategy
 ** TODO Improve ability to lead ambiguous projects
-** TODO Build stronger systems intuition
+** TODO Build stronger systems intuition :think:
 ** Five-Year Themes
 *** Better communication
 *** Better technical breadth
@@ -167,9 +167,9 @@ Need to focus more on:
 *** Better execution
 
 * Reading
-** TODO Book "Designing Data-Intensive Applications"
-** TODO Book "Staff Engineer"
-** TODO Book "Thinking in Systems"
+** TODO Book "Designing Data-Intensive Applications" :phone:
+** TODO Book "Staff Engineer" :phone:
+** TODO Book "Thinking in Systems" :phone:
 
 * Internal Notes
 Attended interesting discussion on evaluation pipelines during a meetup.

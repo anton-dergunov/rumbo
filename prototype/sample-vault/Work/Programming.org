@@ -14,7 +14,7 @@
 ** TODO Study generators and iterators deeply
 
 * C++
-** TODO Refresh modern C++ features
+** TODO Refresh modern C++ features :think:
 ** TODO Study move semantics carefully
 ** TODO Learn more about allocators
 ** TODO Practice multithreading exercises
@@ -26,7 +26,7 @@
 ** TODO Build toy CLI tool
 
 ** TODO Learn ownership model deeply
-** TODO Understand async ecosystem
+** TODO Understand async ecosystem :think:
 ** TODO Compare Rust and Go ergonomics
 ** TODO Experiment with embedded databases
 
@@ -60,7 +60,7 @@
 ** TODO Compare SQLite extensions
 ** TODO Learn PostgreSQL indexing
 ** TODO Experiment with DuckDB
-** TODO Understand vector databases better
+** TODO Understand vector databases better :think:
 ** TODO Benchmark full-text search systems
 
 * Architecture
@@ -70,7 +70,7 @@
 ** TODO Review CAP theorem examples
 ** TODO Learn queueing patterns
 ** TODO Study caching strategies
-** TODO Understand backpressure handling
+** TODO Understand backpressure handling :think:
 
 * Algorithms
 ** TODO Practice graph algorithms
@@ -78,7 +78,7 @@
 ** TODO Implement LRU cache from scratch
 ** TODO Practice interval problems
 
-** TODO Refresh heap-based algorithms
+** TODO Refresh heap-based algorithms :think:
 ** TODO Review trie structures
 
 * Random Ideas

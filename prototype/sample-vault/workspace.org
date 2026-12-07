@@ -120,7 +120,10 @@ ps/context-tags-lint= checks the whole set for you.
            :means "Does NOT work without a connection.")
           ;; Lifecycle — self-clearing; delete the tag once done
           (:name "download" :key ?d :kind "lifecycle"
-           :means "A fetch step is outstanding. Remove the tag once fetched.")))
+           :means "A fetch step is outstanding. Remove the tag once fetched.")
+          ;; Kind — not about context: what sort of task this is
+          (:name "standing" :key ?s :kind "kind"
+           :means "A repeatable option, never DONE: worth doing again whenever it fits.")))
 #+end_src
 
 * Situations
@@ -140,6 +143,8 @@ distributed by hand: /(phone or video) and not online/ is written
            :icon "hourglass_top" :query "think|micro")
           (:key "f" :name "On foot" :hint "walking, hiking, chores"
            :icon "directions_walk" :query "audio|think")
+          (:key "h" :name "Hands busy" :hint "cooking, ironing, a long drive"
+           :icon "front_hand" :query "audio|video")
           (:key "s" :name "Screen in hand" :hint "pomodoro break, commute, sofa"
            :icon "smartphone" :query "phone|video")
           (:key "o" :name "Screen in hand, offline" :hint "a plane, the Tube"
