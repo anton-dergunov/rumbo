@@ -1,4 +1,4 @@
-// One state object for the whole app. The place (view, file, focus, fold, agenda grouping) lives in
+// One state object for the whole app. The place (view, file, focus, situation, fold, grouping) lives in
 // the URL, so Back and Forward work; the theme and tablet nav are settings; fold overrides and
 // expanded rows stay in memory. `runtime` holds what the app knows beyond the vault: the replica's
 // meta, the sync status and whether an update is waiting.
@@ -15,12 +15,14 @@ export const state = {
   editing: false, // edit mode is on (swipe works either way); kept in the URL but not a history entry
   fold: "tasks",
   file: null, // vault-relative path of the open file
-  view: "agenda", // what the main area shows: a view ("agenda"; later calendar, situations), "file", "sync" or "note"
+  view: "agenda", // what the main area shows: a view ("agenda", "situations"; later calendar), "file", "sync" or "note"
   note: null, // the Obsidian note shown when view is "note", by name
   focus: null, // id of the section the file view is narrowed to (null = whole file)
-  group: "list", // agenda: "list" | "file"
+  sit: null, // the open situation's key (view=situations); null on the page of cards
+  group: "list", // agenda and situations: "list" | "file"
   drawer: false,
-  sheet: null, // "contents" | "legend" | "settings" | null
+  sheet: null, // "contents" | "legend" | "settings" | "sits" (the situation switcher) | null
+  lastSit: null, // the situation opened last on this device (a setting), outlined on the cards
   // in-memory only
   overrides: new Map(), // path -> Map(id -> "open" | "shut" | "kids")
   agendaOpen: new Set(), // expanded agenda rows (heading ids)
@@ -38,7 +40,7 @@ export const runtime = {
   obsidian: { repo: "", vault: "" }, // the notes repo and the Obsidian vault name, from Setup
 };
 
-const URL_KEYS = ["fold", "file", "view", "focus", "group", "editing", "note"];
+const URL_KEYS = ["fold", "file", "view", "focus", "sit", "group", "editing", "note"];
 
 export function readUrl() {
   const p = new URLSearchParams(location.search);
@@ -59,7 +61,7 @@ export const canGoForward = () => navIdx < navMax;
 export function writeUrl(push = false) {
   const p = new URLSearchParams();
   for (const k of URL_KEYS) {
-    const v = k === "editing" ? (state.editing ? "1" : "") : k === "note" && state.view !== "note" ? "" : state[k];
+    const v = k === "editing" ? (state.editing ? "1" : "") : (k === "note" && state.view !== "note") || (k === "sit" && state.view !== "situations") ? "" : state[k];
     if (v == null || v === "") continue;
     p.set(k, v);
   }
@@ -77,8 +79,8 @@ export function setRenderer(fn) {
   renderer = fn;
 }
 
-// Moving to another file, view or focus is a history entry, so Back and Forward work.
-const NAV_KEYS = ["view", "file", "focus", "note"];
+// Moving to another file, view, focus or situation is a history entry, so Back and Forward work.
+const NAV_KEYS = ["view", "file", "focus", "sit", "note"];
 export function update(patch = {}) {
   const moved = NAV_KEYS.some((k) => k in patch && patch[k] !== state[k]);
   Object.assign(state, patch);
@@ -88,7 +90,7 @@ export function update(patch = {}) {
 
 export function restoreFromUrl(event) {
   navIdx = event?.state?.idx ?? 0;
-  Object.assign(state, { view: "agenda", focus: null, note: null, sheet: null, drawer: false, editing: false });
+  Object.assign(state, { view: "agenda", focus: null, sit: null, note: null, sheet: null, drawer: false, editing: false });
   readUrl();
   renderer();
 }

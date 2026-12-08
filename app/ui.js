@@ -216,12 +216,12 @@ export function prioMark(p) {
   return p ? h("span", { class: "prio", "data-p": p, title: `Priority ${p}` }, p) : null;
 }
 
-export function tagList(tags) {
+export function tagList(tags, { hits = null } = {}) {
   if (!tags || !tags.length) return null;
   return h(
     "span",
     { class: "tags" },
-    tags.map((t) => h("span", { class: "tag", title: model?.ws.tags[t]?.means || t }, t)),
+    tags.map((t) => h("span", { class: `tag${hits?.has(t) ? " hit" : ""}`, title: model?.ws.tags[t]?.means || t }, t)),
   );
 }
 

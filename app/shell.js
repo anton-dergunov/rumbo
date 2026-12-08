@@ -1,5 +1,5 @@
-// One shell: a navigation list (views, then files) and one main area that shows the chosen view,
-// file, or the Sync page. The navigation adapts to the width:
+// One shell: a navigation list (views, then files) and one main area that shows the chosen view
+// (Agenda, Situations), file, note, or the Sync page. The navigation adapts to the width:
 //   phone          the page alone; ☰ opens the list as a drawer
 //   tablet         an icon rail beside the page (☰ on the rail opens the list with names),
 //                  or with nav=drawer the page alone, as on the phone
@@ -10,6 +10,7 @@ import { state, update, canGoBack, canGoForward, runtime, actions } from "./stat
 import { renderNav, renderRail } from "./tree.js";
 import { renderOutline, foldControl, contentsButton, crumbTrail, focusedHeading, renderContents, closeBtn, editToggle } from "./outline.js";
 import { renderAgenda, agendaTools } from "./agenda.js";
+import { renderSituation, situationTools, sitSwitcher, shownSit } from "./situation.js";
 import { syncMark, renderSync, when } from "./sync-ui.js";
 import { VERSION, BUILD } from "./version.js";
 import { obsidianUrl } from "./notes.js";
@@ -109,6 +110,8 @@ function filePane(model, menu) {
 }
 
 const agendaPane = (model, menu) => pane("agenda-pane", [menu, historyBtns(), agendaTools(), syncMark()], renderAgenda(model), "agenda");
+const situationPane = (model, menu) =>
+  pane("agenda-pane sit-pane", [menu, historyBtns(), situationTools(model), syncMark()], renderSituation(model), shownSit(model) ? `sit:${shownSit(model)}` : "sits");
 const syncPane = (model, menu) => pane("sync-pane", [menu, historyBtns(), h("div", { class: "titlebar" }, h("span", { class: "view-title" }, icon("sync"), h("span", { class: "t" }, "Sync")))], renderSync(model), "sync");
 
 // An Obsidian note (real-app.md §6): read-only, online only; "Open in Obsidian" always works.
@@ -170,7 +173,7 @@ export function renderShell(model, width) {
   if (mode === "rail") app.append(h("section", { class: "pane rail-pane" }, h("div", { class: "pane-scroll", "data-scroll": "rail" }, renderRail(model))));
 
   const menu = mode === "drawer" ? menuBtn() : null;
-  const main = { file: filePane, sync: syncPane, note: notePane }[state.view] || agendaPane;
+  const main = { file: filePane, situations: situationPane, sync: syncPane, note: notePane }[state.view] || agendaPane;
   app.append(h("div", { class: "main" }, main(model, menu)));
 
   if (state.drawer) {
@@ -188,6 +191,7 @@ export function renderShell(model, width) {
   const file = model.byPath.get(state.file);
   if (state.sheet === "contents" && file && state.view === "file") app.append(overlay(renderContents(file)));
   if (state.sheet === "settings") app.append(overlay(settingsSheet()));
+  if (state.sheet === "sits" && state.view === "situations") app.append(overlay(sitSwitcher(model)));
   if (state.sheet === "legend") {
     app.append(overlay(h("div", { class: "sheet legend-sheet" }, h("div", { class: "sheet-head" }, h("strong", null, "Marks"), h("span", { class: "muted" }), closeBtn()), h("div", { class: "sheet-body" }, legend()))));
   }

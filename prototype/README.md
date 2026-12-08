@@ -66,7 +66,7 @@ With `data=sample` the toolbar also has **Sample · reset**, which throws away e
 
 **Situations**
 
-A situation is a saved tag search from `workspace.org` (`ps/situations`), named by circumstance: "On foot", "Screen in hand, offline". Its page lists the open tasks it matches, as Emacs's `C-c p S <key>` does: tags inherited from `#+FILETAGS` and parent headings, priority A first, then file order. The rows are the agenda's, with the state shape before the title and the tags the situation asks for drawn a little stronger. List / By file works here too. The `situi` switch picks how a situation is chosen:
+A situation is a saved tag search from `workspace.org` (`ps/situations`), named by circumstance: "On foot", "Screen in hand, offline". Its page lists the open tasks it matches, as Emacs's `C-c p S <key>` does: tags inherited from `#+FILETAGS` and parent headings, priority A first, then file order. The rows are the agenda's, with the state shape before the title and the tags the situation asks for drawn a little stronger. List / By file works here too. The `situi` switch picks how a situation is chosen (the owner chose `picker` with `standing=group` on 2026-12-08; the real app has only that pair):
 
 | `situi` | Way in |
 |---|---|

@@ -1,11 +1,14 @@
-// The navigation list: views first (Agenda now; Calendar and situations later), then the vault's
+// The navigation list: views first (Agenda and Situations; Calendar later), then the vault's
 // folders and files. The same list fills the sidebar and the drawer; the rail is its icon-only form.
 
 import { h, icon, signal } from "./ui.js";
 import { state, update, actions, runtime } from "./state.js";
 
-// Views are the Emacs agenda-style views. Only Agenda exists so far.
-export const VIEWS = [{ key: "agenda", name: "Agenda", icon: "checklist" }];
+// Views are the Emacs agenda-style views. Situations is one entry, however many the vault declares.
+export const VIEWS = [
+  { key: "agenda", name: "Agenda", icon: "checklist" },
+  { key: "situations", name: "Situations", icon: "my_location" },
+];
 
 const isOn = (view, path) => (path ? state.view === "file" && state.file === path : state.view === view);
 

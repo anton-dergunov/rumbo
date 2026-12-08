@@ -36,12 +36,13 @@ let model = null;
 let remote = null;
 let engine = null;
 let notes = null; // the Obsidian notes (notes.js), from the notes repo named at Setup
-// Guessed icons for agenda tasks Emacs hasn't given one yet (icons.js); the model loads only then.
+// Guessed icons for agenda and situation tasks Emacs hasn't given one yet (icons.js); the model
+// loads only then.
 const iconModel = createIconModel();
 const icons = createIcons({
   store,
   iconModel,
-  redraw: () => state.view === "agenda" && render(),
+  redraw: () => (state.view === "agenda" || state.view === "situations") && render(),
   busy: () => runtime.sync?.status === "syncing",
   log: (e) => store.log(e).catch(() => {}),
 });
@@ -200,6 +201,7 @@ function savePlace() {
     .setSetting("place", {
       view: state.view === "sync" ? "agenda" : state.view,
       file: state.file,
+      sit: state.view === "situations" ? state.sit : null,
       note: state.view === "note" ? state.note : null,
       focusKey: keyOf(state.focus),
       fold: state.fold,
@@ -212,8 +214,9 @@ function savePlace() {
 
 function restorePlace(place) {
   if (!place || location.search) return null;
-  state.view = place.view === "file" || (place.view === "note" && place.note) ? place.view : "agenda";
+  state.view = place.view === "file" || place.view === "situations" || (place.view === "note" && place.note) ? place.view : "agenda";
   state.file = place.file || null;
+  state.sit = place.view === "situations" ? place.sit || null : null;
   state.note = place.note || null;
   if (FOLDS.includes(place.fold)) state.fold = place.fold;
   if (place.group) state.group = place.group;
@@ -365,8 +368,13 @@ async function runSetup(v, say) {
 
 // ---------------------------------------------------------------- actions
 
-actions.openFile = (path) => update({ view: "file", file: path, focus: null, drawer: false, sheet: null });
-actions.openView = (view) => update({ view, focus: null, drawer: false, sheet: null });
+actions.openFile = (path) => update({ view: "file", file: path, focus: null, sit: null, drawer: false, sheet: null });
+actions.openView = (view) => update({ view, focus: null, sit: null, drawer: false, sheet: null });
+/** A situation's list (situation.js), remembered so its card is outlined next time. */
+actions.openSituation = (key) => {
+  if (key !== state.lastSit) store.setSetting("lastSit", key).catch(() => {});
+  update({ view: "situations", sit: key, lastSit: key, focus: null, drawer: false, sheet: null });
+};
 actions.openSync = () => update({ view: "sync", focus: null, drawer: false, sheet: null });
 /** An Obsidian note in Rumbo, optionally at one of its headings. */
 actions.openNote = (name, heading = "") => {
@@ -490,14 +498,15 @@ async function boot() {
   });
   readUrl();
   setRenderer(render);
-  let meta, prefs, place;
+  let meta, prefs, place, lastSit;
   try {
-    [meta, prefs, place] = await Promise.all([store.getMeta(), store.getSetting("prefs"), store.getSetting("place")]);
+    [meta, prefs, place, lastSit] = await Promise.all([store.getMeta(), store.getSetting("prefs"), store.getSetting("place"), store.getSetting("lastSit")]);
   } catch (e) {
     return message(`This device's copy of the vault could not be opened: ${e.message}`, true);
   }
   if (THEMES.includes(prefs?.theme)) state.theme = prefs.theme;
   if (NAVS.includes(prefs?.nav)) state.nav = prefs.nav;
+  if (typeof lastSit === "string") state.lastSit = lastSit;
   applyTheme();
   runtime.meta = meta;
   await icons.load();

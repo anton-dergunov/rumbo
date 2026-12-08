@@ -141,6 +141,26 @@ test("only agenda tasks with no answer from Emacs are asked about; its \"\" is a
   assert.deepEqual(missingTasks(m, new Map([[key("Call the bank"), ""]])), []);
 });
 
+test("a situation's tasks are asked about too, from the situations page, and their guesses kept", async () => {
+  const ws = { path: "workspace.org", sha: "3", text: '#+begin_src emacs-lisp\n(setq ps/situations\n  \'((:key "e" :name "Errands" :query "errand")))\n#+end_src\n', work: null };
+  const records = vault({});
+  records[0] = { ...records[0], text: records[0].text.replace("** TODO Not in the agenda", "** TODO Not in the agenda :errand:") };
+  const m = buildModel([...records, ws]);
+  assert.equal(m.situation("e").items.length, 1);
+  assert.ok(missingTasks(m, new Map()).some((t) => t.title === "Not in the agenda"));
+
+  const store = fakeStore();
+  const model = fakeModel({ "Not in the agenda": "shopping_cart" });
+  const icons = createIcons({ store, iconModel: model, redraw: () => {} });
+  await icons.load();
+  icons.attach(m);
+  icons.schedule(m, "situations");
+  await icons.flush();
+  assert.deepEqual(model.calls, [["Fix the boiler", "Ship the report", "Call the bank", "Not in the agenda"]]);
+  icons.schedule(m, "agenda");
+  assert.equal(icons.guesses.get(key("Not in the agenda")), "shopping_cart", "not dropped while a situation lists it");
+});
+
 test("guesses are asked for once, kept in settings, shown, and give way to Emacs's icon", async () => {
   const store = fakeStore();
   const model = fakeModel({ "Call the bank": "account_balance" });

@@ -567,4 +567,4 @@ All four are in `app/`: `edit-ui.js` (the keyboard), `gestures.js` (the swipe), 
 
 All steps were done by 2026-11-24.
 
-Later, as before: the calendar and time grid, situation views, more settings.
+Later, as before: the calendar and time grid, more settings. Situation views came after, in 2026-12 (`docs/plans/situations.md`).

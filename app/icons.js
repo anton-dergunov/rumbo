@@ -1,30 +1,37 @@
 // Guessed task icons (docs/plans/real-app.md §7). Emacs's icons (`.ps/task-icons.json`) stay the
-// source; an agenda task Emacs has no answer for yet (added or changed on this device, say) gets a
-// guess from the on-device model (icon-model.js) a moment after the agenda is drawn. Emacs's icon
-// replaces the guess as soon as a pull brings it. Guesses live in this device's settings
+// source; an agenda or situation task Emacs has no answer for yet (added or changed on this device,
+// say) gets a guess from the on-device model (icon-model.js) a moment after either list is drawn.
+// Emacs's icon replaces the guess as soon as a pull brings it. Guesses live in this device's settings
 // (`iconGuesses`), never in the vault, so a reopen shows them with no model loaded.
 
 import { iconTask } from "./icon-keys.js";
 
-/** The agenda tasks that need a guess: no answer from Emacs (its "" counts) and none guessed yet. */
+/** The tasks the lists show with icons: the agenda's, then every situation's. */
+function listedTasks(model) {
+  const out = model.agenda.flatMap((s) => s.items);
+  for (const s of model.situations || []) out.push(...model.situation(s.key).items);
+  return out;
+}
+
+/** The listed tasks that need a guess: no answer from Emacs (its "" counts) and none guessed yet. */
 export function missingTasks(model, guesses) {
   const out = new Map();
-  for (const sec of model.agenda)
-    for (const { heading } of sec.items) {
-      const key = model.iconKey(heading);
-      if (key == null || out.has(key) || guesses.has(key) || model.emacsIcon(heading) !== undefined) continue;
-      out.set(key, { key, ...iconTask(heading, ["title", "parents"]) });
-    }
+  for (const { heading } of listedTasks(model)) {
+    const key = model.iconKey(heading);
+    if (key == null || out.has(key) || guesses.has(key) || model.emacsIcon(heading) !== undefined) continue;
+    out.set(key, { key, ...iconTask(heading, ["title", "parents"]) });
+  }
   return [...out.values()];
 }
 
-/** The keys of the agenda's tasks now, so guesses for tasks that left it can be let go. */
-const agendaKeys = (model) => new Set(model.agenda.flatMap((s) => s.items.map(({ heading }) => model.iconKey(heading))));
+/** The keys of the listed tasks now, so guesses for tasks that left every list can be let go. */
+const listedKeys = (model) => new Set(listedTasks(model).map(({ heading }) => model.iconKey(heading)));
+const LISTS = new Set(["agenda", "situations"]);
 
 const BACKOFF = [60_000, 5 * 60_000, 30 * 60_000];
 
 /**
- * `store` keeps the guesses, `iconModel` makes them, `redraw` draws the agenda again, `busy()` says
+ * `store` keeps the guesses, `iconModel` makes them, `redraw` draws the list again, `busy()` says
  * a sync is running (the guesses wait for it), `log` records a download or a failure once.
  */
 export function createIcons({ store, iconModel, redraw, busy = () => false, log = () => {}, delay = 1000 }) {
@@ -84,14 +91,14 @@ export function createIcons({ store, iconModel, redraw, busy = () => false, log 
     m.guesses = guesses;
     if (!ready) return;
     let dropped = false;
-    const keep = agendaKeys(m);
+    const keep = listedKeys(m);
     for (const k of guesses.keys())
       if (m.icons.map.has(k) || !keep.has(k)) {
         guesses.delete(k);
         dropped = true;
       }
     if (dropped) save();
-    if (view !== "agenda" || timer || running) return;
+    if (!LISTS.has(view) || timer || running) return;
     if (missingTasks(m, guesses).length) timer = setTimeout(run, wait);
   }
 
