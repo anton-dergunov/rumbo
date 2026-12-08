@@ -1,4 +1,4 @@
-// The rebase of local commits onto a newer head (docs/plans/real-app.md §3, "When GitHub moved on:
+// The rebase of local commits onto a newer head (docs/sync.md, "When GitHub moved on:
 // rebase"), and the diffs the Sync page, the conflict screen and the zip show. Pure, no DOM, tested
 // in tests/merge.test.mjs.
 //

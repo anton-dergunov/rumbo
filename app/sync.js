@@ -1,4 +1,4 @@
-// Sync with the vault's repo on GitHub (docs/plans/real-app.md §3): the pull, the push of local
+// Sync with the vault's repo on GitHub (docs/sync.md): the pull, the push of local
 // commits, and the engine that runs them. When GitHub moved on and changed a file the local commits
 // touch, the pull rebases them (merge.js: keep, replay, 3-way merge) and writes the result in the
 // same transaction as the pull. What doesn't merge stops with `conflict`, kept in `meta.conflict`
@@ -244,7 +244,7 @@ const STOPPING = new Set(["auth", "missing", "diverged", "rejected", "conflict"]
 
 /**
  * The engine: one sync at a time, `again` for a trigger during a sync, backoff on failures that
- * clear on their own, and a stop on those that need the owner (§3, "The sync engine").
+ * clear on their own, and a stop on those that need the owner (docs/sync.md, "The sync engine").
  *
  * Status, for the header mark and the Sync page:
  *   synced | syncing | offline (network or server trouble; retrying) | waiting (rate limit) |

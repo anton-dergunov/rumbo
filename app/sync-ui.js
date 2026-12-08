@@ -1,4 +1,4 @@
-// The sync mark in the header and the Sync page (docs/plans/real-app.md §4): where this device is,
+// The sync mark in the header and the Sync page (docs/sync.md): where this device is,
 // the conflict screen when a rebase stopped, the local commits not yet pushed (each with its diff),
 // the ways out (a rescue branch, the zip, reset), the last check and error, history from GitHub and
 // the sync log.

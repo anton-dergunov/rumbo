@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The spacing review (docs/plans/real-app.md §5): count the vault's blank lines before headings per
+// The spacing review (docs/editing-model.md): count the vault's blank lines before headings per
 // rule cell, then list every heading that goes against its cell's majority, so the owner can fix in
 // Emacs what was accidental and keep what was meant. Local and read-only; never commit the output.
 //

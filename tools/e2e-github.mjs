@@ -1,4 +1,4 @@
-// End to end against the real GitHub (docs/plans/real-app.md §8, "End to end, opt-in"): Rumbo's
+// End to end against the real GitHub (docs/development.md, "End to end, opt-in"): Rumbo's
 // sync code (remote-github.js, store.js on fake-indexeddb, sync.js, rescue.js) beside real `git`
 // running the same commands as the Emacs sync (agentic-org-planner lisp/ps-git-sync.el), on a
 // throwaway repo. Never run in CI. Needs `npm install` (fake-indexeddb).

@@ -1,5 +1,5 @@
 // Git object hashing on the device. A file's version is its git blob SHA, so comparing a remote
-// tree with the local replica needs no downloads (docs/plans/real-app.md §3, "Git objects").
+// tree with the local replica needs no downloads (docs/sync.md, "Git objects").
 
 const encoder = new TextEncoder();
 

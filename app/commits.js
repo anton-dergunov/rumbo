@@ -1,4 +1,4 @@
-// Local commits as the owner reads them (docs/plans/real-app.md §3, "Commit and push"): what an
+// Local commits as the owner reads them (docs/sync.md, "Commit and push"): what an
 // edit did, said from its ops, and the commit message for one or several folded edits; and the
 // spacing context an edit used, kept small enough to store with each pending commit. Pure.
 //

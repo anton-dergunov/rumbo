@@ -10,7 +10,7 @@ html,
 body {
   margin: 0;
   height: 100%;
-  overscroll-behavior-y: none; /* pull-to-refresh would discard an open dialog (real-app.md §9) */
+  overscroll-behavior-y: none; /* pull-to-refresh would discard an open dialog (docs/architecture.md) */
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -2252,6 +2252,16 @@ a.set-row {
   border-radius: 50%;
   background: var(--accent);
   vertical-align: middle;
+}
+/* The same dot on ☰ (the header's and the rail's), at the icon's top right */
+.menu-btn {
+  position: relative;
+}
+.update-dot.on-icon {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  margin: 0;
 }
 
 /* The header's sync mark: shown only when not synced */

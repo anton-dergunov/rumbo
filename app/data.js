@@ -1,4 +1,4 @@
-// Build the model every view reads from the replica's files (docs/plans/real-app.md §9). Pure: no
+// Build the model every view reads from the replica's files (docs/architecture.md). Pure: no
 // network and no IndexedDB, so the first paint needs neither and tests can run it on any texts.
 
 import { parseOrg, agendaSections, countSubtree, OPEN_STATES } from "./org.js";

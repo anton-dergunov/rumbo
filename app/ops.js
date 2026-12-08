@@ -1,4 +1,4 @@
-// Edits as data (docs/plans/real-app.md §5): `{path, op, key, args, v}`, run by one entry point for
+// Edits as data (docs/editing-model.md): `{path, op, key, args, v}`, run by one entry point for
 // an edit and for a replay after a rebase alike, and checked before anything is written. Pure, no
 // DOM, tested in tests/ops.test.mjs and tests/edit-properties.test.mjs.
 //
@@ -7,7 +7,7 @@
 //   args  plain JSON; headings in args are keys too
 //   v     the format's version
 //
-// applyOp finds the headings by key, runs the edit, then checks the invariants of §5 against a plan
+// applyOp finds the headings by key, runs the edit, then checks the invariants (docs/editing-model.md) against a plan
 // made from the op and the old text alone, not from the edit code:
 //   1. lines outside the op's own hunks are byte-identical and in order;
 //   2. with blank lines removed, the new text is what a content-only model of the op expects;
@@ -360,7 +360,7 @@ function shiftPlan(c, delta) {
 
 const MARKER_RE = /^(<{7}|={7}|>{7})/;
 
-/** The invariants of §5 for one op's result; returns a message, or null when they all hold. */
+/** The invariants (docs/editing-model.md) for one op's result; returns a message, or null when they all hold. */
 export function checkResult(lines, plan, result) {
   const n = lines.length;
   const free = new Uint8Array(n);

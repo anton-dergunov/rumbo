@@ -1,5 +1,5 @@
 // Who owns each blank line of an Org file, and the spacing rule counted from the vault
-// (docs/plans/real-app.md §5). Pure, no DOM, tested in tests/spacing.test.mjs.
+// (docs/editing-model.md). Pure, no DOM, tested in tests/spacing.test.mjs.
 //
 // The model is the Emacs one (agentic-org-planner/lisp/ps-blank-lines-tree.el): every line belongs
 // to exactly one slot.
@@ -120,7 +120,7 @@ export const CELLS = ["l1", "after-preamble", "parent-prose", "parent-bare", "fr
 /**
  * Before the vault is counted: a blank line marks a change of shape. One before a level-1 heading,
  * before the first heading, after a parent's text, after a closed subtree, and before a section
- * that follows its sibling; none between tasks (§5).
+ * that follows its sibling; none between tasks (docs/editing-model.md).
  */
 export const DEFAULT_RULE = {
   l1: 1,

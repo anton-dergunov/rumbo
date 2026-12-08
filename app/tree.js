@@ -51,7 +51,15 @@ export function renderNav(model) {
 
 export function renderRail(model) {
   const out = h("nav", { class: "rail" });
-  out.append(h("button", { class: "rail-btn", title: "All files", "aria-label": "Show names", onclick: () => update({ drawer: true }) }, icon("menu")));
+  out.append(
+    h(
+      "button",
+      { class: "rail-btn", title: "All files", "aria-label": runtime.updateWaiting ? "Show names (an update is waiting)" : "Show names", onclick: () => update({ drawer: true }) },
+      icon("menu"),
+      // Settings is behind ☰, so its update dot is shown here as well.
+      runtime.updateWaiting ? h("i", { class: "update-dot on-icon", "aria-hidden": "true" }) : null,
+    ),
+  );
   out.append(h("span", { class: "rail-sep" }));
   for (const v of VIEWS) {
     out.append(h("button", { class: `rail-btn${isOn(v.key) ? " on" : ""}`, title: v.name, "aria-label": v.name, onclick: () => actions.openView(v.key) }, icon(v.icon)));

@@ -1,7 +1,7 @@
-// The local replica in IndexedDB (docs/plans/real-app.md §3, "The local replica").
+// The local replica in IndexedDB (docs/sync.md, "The local replica").
 //
 // - One database, `rumbo`, with its own schema version. A change that would drop pending commits
-//   is never allowed (§2): migrate or push them first.
+//   is never allowed (docs/architecture.md): migrate or push them first.
 // - Each change is one transaction, so a crash leaves all of it or none of it.
 // - Every call times out after 2 s and the database is reopened on the next call: after a long
 //   time in the background, WebKit can leave a request unanswered forever, and every later one
@@ -24,7 +24,7 @@ export const DB_NAME = "rumbo";
 export const SCHEMA = 1;
 const TIMEOUT_MS = 2000;
 const LOG_MAX = 100;
-/** Edits closer together than this are folded into one local commit (§3). */
+/** Edits closer together than this are folded into one local commit (docs/sync.md). */
 export const FOLD_MS = 3000;
 
 /** Meta keys that describe the replica's base; Reset forgets them, Setup's keys stay. */
@@ -392,7 +392,7 @@ export function openStore({ indexedDB = globalThis.indexedDB, name = DB_NAME, ti
       }),
 
     /**
-     * A conflict on `path` resolved, in one transaction (§4, the conflict screen):
+     * A conflict on `path` resolved, in one transaction (docs/sync.md, the conflict screen):
      *   github  every local commit loses its changes to the file (merge.js withoutPath), and the
      *           file's working text is its base text again; the next pull brings GitHub's;
      *   mine    the same, then one new local commit on top that writes `mine` over `theirs`.

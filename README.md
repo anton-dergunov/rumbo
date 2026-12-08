@@ -3,42 +3,65 @@
 *Rumbo* is Spanish for "course, heading": a plan is a heading to steer by, and Org files are made of
 headings.
 
-Rumbo is a calm planner for an Org-mode vault, made for the iPad (11" and mini) and a large Android
-phone. It shows the vault as folders of plan files, each file as a foldable outline, and an agenda
-of what is in progress, high priority and next up. It works offline, edits tasks with a swipe or in
-an edit mode, and keeps every blank line and every byte of a file that wasn't edited. The vault
-stays in its own git repository on GitHub, and Emacs on the desktop keeps working alongside it.
+Rumbo is a calm reader and light editor for an Org-mode planning vault, made for the iPad (11" and
+mini) and a large Android phone. Emacs stays the desktop editor. Rumbo is for looking at the plans
+often, away from the desk, and making quick changes.
 
-## Status
+It was made to replace beorg and Orgzly, which strip blank lines and whitespace from the files,
+render the outline poorly and slip into editing on a tap. **Rumbo keeps every byte of a file that
+wasn't edited.**
 
-- `prototype/`: switchable HTML mock-ups of the layout, outline, agenda and editing designs, run
-  against a local vault. The design is settled.
-- `app/`: the installable app. It keeps a copy of the vault on the device and works offline, shows
-  the agenda and every plan file, and edits tasks with a swipe or in an edit mode. Each edit is a git
-  commit sent to the vault's repository on GitHub, and changes from the desktop are woven in. Linked
-  Obsidian notes open inside the app, and agenda tasks get icons.
-- `docs/plans/real-app.md`: how the app is built.
+## What it does
 
-## Run
+- **Your plans as an outline.** Folders of plan files; each file a foldable outline with clear
+  marks for task states and priority, focus on one section, and Back / Forward between places.
+- **An agenda** of what is high priority, in progress and next up, with an icon per task.
+- **Situations:** "On foot", "Screen in hand, offline". Saved tag searches that answer "what can I
+  do here, now?"
+- **Quick edits:** swipe a task for Done or a new state, or use edit mode to add, reorder and move
+  tasks between files. Every edit has Undo.
+- **Works offline.** Each device keeps a full copy of the vault and opens without a network.
+- **Git underneath.** The vault lives in its own GitHub repository. Each edit becomes a commit, changes
+  from Emacs are woven in, and when both sides touch the same lines Rumbo asks rather than guesses.
+  `main` is never force-pushed, and local work is saved to a rescue branch before anything would
+  drop it.
+- **Obsidian notes** linked from the plans open inside the app.
+
+## Use it
+
+1. Open **<https://anton-dergunov.github.io/rumbo/>** and add it to the Home Screen (iPad: Share →
+   Add to Home Screen; Android: Install app).
+2. Open it from the Home Screen and enter the vault's repository and a GitHub token.
+3. **New versions wait for you:** when one has downloaded, a dot appears on ☰ and on Settings. Tap
+   Settings → **Update Rumbo** to switch to it.
+
+The [user guide](docs/user-guide.md) covers all of it: setup, reading, editing, sync and conflicts,
+and updates.
+
+## Documentation
+
+| For | Read |
+|---|---|
+| Using the app | [docs/user-guide.md](docs/user-guide.md) |
+| How it is built | [docs/architecture.md](docs/architecture.md) |
+| Sync with GitHub and Emacs | [docs/sync.md](docs/sync.md) |
+| How edits keep the file's bytes and blank lines | [docs/editing-model.md](docs/editing-model.md) |
+| Running, testing, building and shipping | [docs/development.md](docs/development.md) |
+| The design prototype and its switches | [docs/prototype.md](docs/prototype.md) |
+
+## Develop
 
 ```sh
-uv run prototype/serve.py                  # the prototype at http://127.0.0.1:8650/
-uv run prototype/serve.py --host 0.0.0.0   # open it from a tablet or phone on the same network
-uv run prototype/serve.py --sample         # with the synthetic sample vault only
-npm install                                # once: the test dependencies
-npm test                                   # tests (without npm install, some are skipped)
-node tools/build.mjs                       # build the app into dist/
-node tools/spacing-report.mjs              # the vault's blank-line habits, and the headings that differ
-node tools/vault-check.mjs                 # every edit on every heading of the vault, in memory
+npm install                  # once: the test dependencies
+npm test                     # the tests
+uv run prototype/serve.py    # the design prototype at http://127.0.0.1:8650/
+node tools/build.mjs         # build the app into dist/
 ```
 
-The prototype and the two vault tools find the vault the same way the Emacs config does: `--vault DIR`, then
-`$PS_ORG_BASE`, then `:current` in `~/.emacs.d/vaults.eld`. The tools only read it. File icons, folder icons and folder
-order come from the vault's own `workspace.org`, so nothing is configured twice.
-
-See [prototype/README.md](prototype/README.md) for every switch.
+A push to `main` tests, builds and publishes the app to GitHub Pages. See
+[docs/development.md](docs/development.md) for everything else.
 
 ## Licences
 
-Fonts are under the SIL Open Font License; Material Symbols under Apache 2.0. The Rumbo icon was
-drawn for this project.
+Fonts are under the SIL Open Font License; Material Symbols under Apache 2.0. The vendored
+libraries' licences are beside them in `app/vendor/`. The Rumbo icon was drawn for this project.

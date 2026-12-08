@@ -1,4 +1,4 @@
-// Seeded random interleavings (docs/plans/real-app.md §8): two Rumbo replicas (the iPad and the
+// Seeded random interleavings (docs/development.md): two Rumbo replicas (the iPad and the
 // phone) and Emacs on the Mac edit and sync in a random order, with failures injected now and
 // then; a conflict is answered with a random way out. After each run:
 //   - all replicas converge to `main`, and history is a line;

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Run every op on every heading of a vault in memory, with the vault's own spacing counts, and
 // report any invariant failure or round trip that doesn't give the original bytes back
-// (docs/plans/real-app.md §8). Writes nothing; never commit the output.
+// (docs/development.md). Writes nothing; never commit the output.
 //
 //   node tools/vault-check.mjs [--vault DIR] [--file PATH]
 

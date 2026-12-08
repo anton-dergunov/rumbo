@@ -1,4 +1,4 @@
-// Setup: the vault repo, the token and this device's name (docs/plans/real-app.md §3,
+// Setup: the vault repo, the token and this device's name (docs/sync.md,
 // "Authentication"). Shown until a first pull has succeeded, and again from the Sync page after
 // "sign in again". app.js does the work; this only draws the form and reads it.
 

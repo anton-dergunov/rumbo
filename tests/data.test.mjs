@@ -1,4 +1,4 @@
-// The app's model is built from the replica's records, with no network (docs/plans/real-app.md §9).
+// The app's model is built from the replica's records, with no network (docs/architecture.md).
 
 import { test } from "node:test";
 import assert from "node:assert/strict";

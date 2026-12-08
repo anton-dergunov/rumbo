@@ -1,4 +1,4 @@
-// An in-memory GitHub for one repo (docs/plans/real-app.md §8, "A fake GitHub"), behind an
+// An in-memory GitHub for one repo (docs/development.md, "A fake GitHub"), behind an
 // injected `fetch`, so remote-github.js and sync.js run against it unchanged.
 //
 // Read side: refs with ETags and 304s, recursive trees, blobs, commits, compare and the commit

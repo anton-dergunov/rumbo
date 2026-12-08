@@ -32,7 +32,7 @@ import {
 } from "../app/org-edit.js";
 
 // Tests of app/org-edit.js. The span edits (heading, planning, notes) are the prototype's; insert, delete
-// and move follow the Emacs blank-line model (real-app.md §5), with the built-in rule unless a test passes one.
+// and move follow the Emacs blank-line model (docs/editing-model.md), with the built-in rule unless a test passes one.
 //
 // Blank lines, trailing spaces, a tab, old column-aligned tags, a planning line with text after it,
 // a repeater, and no newline at the end of the file.

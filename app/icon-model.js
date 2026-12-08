@@ -1,4 +1,4 @@
-// The page's side of the fallback icon model (docs/plans/real-app.md §7): one worker
+// The page's side of the fallback icon model (docs/architecture.md): one worker
 // (icon-worker.js), started on the first request and ended after `idleMs` without one, so the
 // model's memory (a few hundred MB) is held only while guesses are being made.
 

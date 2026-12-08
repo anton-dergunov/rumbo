@@ -1,4 +1,4 @@
-// The ways out (docs/plans/real-app.md §4): push the local commits to a rescue branch, download
+// The ways out (docs/sync.md): push the local commits to a rescue branch, download
 // everything as a zip, and the three answers to a conflict. Nothing here ever moves `main`.
 //
 //   rumbo/rescue-<yyyy-mm-dd>-<hhmm>   the pending commits, one GitHub commit each, on their real

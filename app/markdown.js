@@ -1,4 +1,4 @@
-// An Obsidian note as the page draws it (docs/plans/real-app.md §6). Adapted from carrel's browser
+// An Obsidian note as the page draws it (docs/architecture.md). Adapted from carrel's browser
 // Markdown module (carrel/src/carrel/static/markdown.js): GFM through marked, maths as placeholders
 // that KaTeX draws after sanitising, Obsidian callouts. Rumbo adds what this vault's notes use:
 //   [[Note]] [[Note|alias]] [[Note#Heading]] [[#Heading]]   wiki links, found by name in the index

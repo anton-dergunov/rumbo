@@ -1,4 +1,4 @@
-// The sync scenario harness (docs/plans/real-app.md §8, "Sync scenarios"): replicas of Rumbo on the
+// The sync scenario harness (docs/development.md, "Sync scenarios"): replicas of Rumbo on the
 // fake GitHub, each with its own IndexedDB; Emacs as another writer; edits made the way edits.js
 // makes them (ops on the stored working text, then store.recordEdit), without the DOM; and a kill
 // switch that stops a sync at any request, so the app can be "restarted" from its database.

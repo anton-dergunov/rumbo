@@ -1,4 +1,4 @@
-// The pull and the sync engine (docs/plans/real-app.md §3), against the fake GitHub and a store on
+// The pull and the sync engine (docs/sync.md), against the fake GitHub and a store on
 // fake-indexeddb.
 
 import { test } from "node:test";

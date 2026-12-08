@@ -1,5 +1,5 @@
 // Entry point. Opening paints from the replica in IndexedDB with no network work first, then the
-// sync engine pulls from GitHub (docs/plans/real-app.md §3). Without a repo and token, Setup.
+// sync engine pulls from GitHub (docs/sync.md). Without a repo and token, Setup.
 
 import { state, readUrl, setRenderer, update, actions, restoreFromUrl, runtime, THEMES, NAVS, FOLDS, overridesFor } from "./state.js";
 import { buildModel } from "./data.js";
@@ -398,7 +398,7 @@ actions.setPref = (key, value) => {
 };
 actions.syncNow = () => engine?.sync("manual");
 /**
- * A way out (§4): one at a time, never during a sync; then the page shows what the store holds and
+ * A way out (docs/sync.md): one at a time, never during a sync; then the page shows what the store holds and
  * the sync runs again. `fn` returns a line for the Sync page, or null.
  */
 async function wayOut(label, fn) {
@@ -444,7 +444,7 @@ actions.resetReplica = () => {
   return wayOut("Resetting to GitHub", async () => (await store.resetReplica(), "This device's copy was downloaded again."));
 };
 actions.openSetup = () => showSetup(runtime.meta);
-// An update never lands during a sync (§2).
+// An update never lands during a sync (docs/architecture.md).
 actions.applyUpdate = async () => {
   await engine?.idle();
   applyUpdate();

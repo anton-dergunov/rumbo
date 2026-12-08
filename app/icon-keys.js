@@ -1,4 +1,4 @@
-// Task icons from Emacs: the keys of `.ps/task-icons.json` (docs/plans/real-app.md §7). Pure.
+// Task icons from Emacs: the keys of `.ps/task-icons.json` (docs/architecture.md). Pure.
 //
 // Emacs keys each task by the fields its icon model reads, as JSON in a fixed order: the title
 // as `org-get-heading t t t t` gives it (Org markup kept; keyword, priority, tags and COMMENT

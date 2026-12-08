@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Build the deployable site: copy app/ to dist/, stamp the version, and write the service
-// worker's precache list and cache name (docs/plans/real-app.md §2, "Build and libraries").
+// worker's precache list and cache name (docs/architecture.md, "Build and libraries").
 // Node built-ins only; the source stays plain ES modules with no bundler.
 //
-// It also lays out the fallback icon model (real-app.md §7) in `icon-model/`: the ONNX encoder in
+// It also lays out the fallback icon model (docs/architecture.md) in `icon-model/`: the ONNX encoder in
 // parts under GitHub's 100 MiB limit, its tokenizer, and `files.json` listing every file the
 // model needs with its size and sha256. The encoder and tokenizer come from `.cache/icon-model/`,
 // else from $RUMBO_ICON_MODEL_DIR, else from the URLs in `icon-model/manifest.json`, and must match

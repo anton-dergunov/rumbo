@@ -1,4 +1,4 @@
-// Sync scenarios (docs/plans/real-app.md §3 "Edge cases" and §8 "Sync scenarios"): local commits,
+// Sync scenarios (docs/sync.md "Edge cases", docs/development.md "Sync scenarios"): local commits,
 // the push, a lost answer, an interrupted sync, Emacs pushing between any two requests, and a
 // second device; the rebase (replay, the 3-way merge, a conflict) and the ways out (the rescue
 // branch, keep GitHub's, keep mine, reset, the zip).

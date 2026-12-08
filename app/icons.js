@@ -1,4 +1,4 @@
-// Guessed task icons (docs/plans/real-app.md §7). Emacs's icons (`.ps/task-icons.json`) stay the
+// Guessed task icons (docs/architecture.md). Emacs's icons (`.ps/task-icons.json`) stay the
 // source; an agenda or situation task Emacs has no answer for yet (added or changed on this device,
 // say) gets a guess from the on-device model (icon-model.js) a moment after either list is drawn.
 // Emacs's icon replaces the guess as soon as a pull brings it. Guesses live in this device's settings

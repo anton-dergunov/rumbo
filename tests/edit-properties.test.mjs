@@ -1,6 +1,6 @@
-// Property tests of the blank-line model and the ops (real-app.md §8, "Blank lines and edits"):
+// Property tests of the blank-line model and the ops (docs/development.md, "Blank lines and edits"):
 // for every op on every heading of generated outlines and of the sample vault,
-//   - the invariants of §5 hold (applyOp throws otherwise);
+//   - the invariants (docs/editing-model.md) hold (applyOp throws otherwise);
 //   - the runs between headings that are neighbours both before and after are byte-identical;
 //   - move then move back, extract then insert back, and a state change and back give the original bytes;
 //   - before a new heading the cell rule; after it the rule, or the next heading's own blank lines;

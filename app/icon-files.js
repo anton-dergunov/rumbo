@@ -1,4 +1,4 @@
-// The fallback icon model's files on the device (docs/plans/real-app.md §7). The build lists them
+// The fallback icon model's files on the device (docs/architecture.md). The build lists them
 // in `icon-model/files.json` with their sizes and sha256s; they are fetched from the app's own site
 // only, when a task first needs a guess, never on first paint, and kept in Cache Storage under a
 // name of their own (`icon-model-<id>`, which the service worker's clean-up of `rumbo-` caches

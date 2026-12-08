@@ -1,4 +1,4 @@
-// Obsidian notes (app/notes.js, real-app.md §6): the name index kept on the device, refreshed when
+// Obsidian notes (app/notes.js, docs/architecture.md): the name index kept on the device, refreshed when
 // the Obsidian repo's head moves, and notes and images fetched by SHA. Against the fake GitHub
 // (two repos, as on the device) and a store on fake-indexeddb.
 

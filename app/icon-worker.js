@@ -1,4 +1,4 @@
-// The fallback icon model, off the main thread (docs/plans/real-app.md §7). It loads the model's
+// The fallback icon model, off the main thread (docs/architecture.md). It loads the model's
 // files (icon-files.js), builds the matcher once (icon-matcher.js) and answers
 //   {id, type: "guess", tasks: [{key, title, parents}]}
 //     → {id, tag, guesses: {key: icon or null}, stats}

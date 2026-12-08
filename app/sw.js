@@ -1,4 +1,4 @@
-// Rumbo's service worker (docs/plans/real-app.md §2, "Updates").
+// Rumbo's service worker (docs/architecture.md, "Updates").
 // - The whole shell is precached under a cache named by a hash of its files.
 // - The shell is served cache-first; other origins (api.github.com) are never touched or cached.
 // - A new version waits. It takes over only when the page posts "apply-update", which the page

@@ -272,7 +272,7 @@ export function setBody(lines, hd, text) {
 
 // ---------------------------------------------------------------- subtrees and seams
 //
-// Insert, delete and move follow the Emacs ownership model (spacing.js, real-app.md §5). The file is
+// Insert, delete and move follow the Emacs ownership model (spacing.js, docs/editing-model.md). The file is
 // read as a sequence of headings, each a block (its heading line, its lead and its body, all kept as
 // they are), with a blank run between neighbours. An edit cuts blocks out and puts blocks in; a run
 // between two headings that were neighbours before stays exactly as it was. Only the seams the edit

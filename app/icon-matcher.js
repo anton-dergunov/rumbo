@@ -1,4 +1,4 @@
-// The on-device fallback icon model (docs/plans/real-app.md §7): tokenizer → ONNX encoder →
+// The on-device fallback icon model (docs/architecture.md): tokenizer → ONNX encoder →
 // mean pool → L2 normalize → the bundle's icon scores → the gate. It mirrors agentic-org-planner's
 // `org_task_icon_matcher.py`, with the libraries injected, so the worker (icon-worker.js) and the
 // Node tests run the same code.

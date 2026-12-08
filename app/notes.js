@@ -1,4 +1,4 @@
-// Obsidian notes (docs/plans/real-app.md §6). The vault links to notes by bare name
+// Obsidian notes (docs/architecture.md). The vault links to notes by bare name
 // (`[[obsidian:Note name]]`), and every name is unique in the Obsidian vault, so a name → path
 // index from that repo's tree finds the file. The index is kept in IndexedDB and refreshed when
 // that repo's head moves (a 304 on an unchanged head costs nothing). Notes and the images they

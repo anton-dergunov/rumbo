@@ -1,4 +1,4 @@
-// Registers the service worker and offers updates on request (docs/plans/real-app.md §2).
+// Registers the service worker and offers updates on request (docs/architecture.md).
 // A new version downloads quietly and waits; `applyUpdate()` switches to it, and the caller
 // decides when that is safe (never during a sync).
 

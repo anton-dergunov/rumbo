@@ -90,7 +90,14 @@ function historyBtns() {
   );
 }
 
-const menuBtn = () => h("button", { class: "btn icon-btn", "aria-label": "Views and files", onclick: () => update({ drawer: true }) }, icon("menu"));
+// ☰ carries the update dot too: on a phone and in the tablet's rail, Settings is behind it.
+const menuBtn = () =>
+  h(
+    "button",
+    { class: "btn icon-btn menu-btn", "aria-label": runtime.updateWaiting ? "Views and files (an update is waiting)" : "Views and files", onclick: () => update({ drawer: true }) },
+    icon("menu"),
+    runtime.updateWaiting ? h("i", { class: "update-dot on-icon", "aria-hidden": "true" }) : null,
+  );
 
 function filePane(model, menu) {
   const file = model.byPath.get(state.file);
@@ -114,7 +121,7 @@ const situationPane = (model, menu) =>
   pane("agenda-pane sit-pane", [menu, historyBtns(), situationTools(model), syncMark()], renderSituation(model), shownSit(model) ? `sit:${shownSit(model)}` : "sits");
 const syncPane = (model, menu) => pane("sync-pane", [menu, historyBtns(), h("div", { class: "titlebar" }, h("span", { class: "view-title" }, icon("sync"), h("span", { class: "t" }, "Sync")))], renderSync(model), "sync");
 
-// An Obsidian note (real-app.md §6): read-only, online only; "Open in Obsidian" always works.
+// An Obsidian note (docs/architecture.md): read-only, online only; "Open in Obsidian" always works.
 const obsidianLink = (name, cls = "btn open-obs") =>
   h("a", { class: cls, href: obsidianUrl(runtime.obsidian?.vault, name), title: "Open in Obsidian" }, icon("open_in_new"), h("span", { class: "lbl" }, "Open in Obsidian"));
 

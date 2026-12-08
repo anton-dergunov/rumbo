@@ -1,4 +1,4 @@
-// The fallback icon model's arithmetic, without the model (docs/plans/real-app.md §7). Pure.
+// The fallback icon model's arithmetic, without the model (docs/architecture.md). Pure.
 //
 // It mirrors `scripts/org_task_icon_matcher.py` in agentic-org-planner, which the bundle was built
 // and evaluated with: the query text ("org-plain", the nearest parent, "<parent>: <title>"),

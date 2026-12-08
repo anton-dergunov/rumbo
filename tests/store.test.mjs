@@ -1,4 +1,4 @@
-// The replica's store (docs/plans/real-app.md §3, "The local replica"): one transaction per change,
+// The replica's store (docs/sync.md, "The local replica"): one transaction per change,
 // the 2 s guard, the log's cap.
 
 import { test } from "node:test";

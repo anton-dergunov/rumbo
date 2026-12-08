@@ -1,4 +1,4 @@
-// An Obsidian note as HTML (app/markdown.js, real-app.md §6): the pure part, before sanitising.
+// An Obsidian note as HTML (app/markdown.js, docs/architecture.md): the pure part, before sanitising.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";

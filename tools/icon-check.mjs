@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Task icons against the real data (docs/plans/real-app.md §7). Local and read-only; never commit
+// Task icons against the real data (docs/architecture.md). Local and read-only; never commit
 // the output, which quotes the vault.
 //
 //   node tools/icon-check.mjs [--vault DIR] [--cache FILE]

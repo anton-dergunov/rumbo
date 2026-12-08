@@ -1,4 +1,4 @@
-// The vault's git repo on GitHub, through the REST API (docs/plans/real-app.md §3, "Remote
+// The vault's git repo on GitHub, through the REST API (docs/sync.md, "Remote
 // interface"). Only api.github.com sends CORS headers, so the app talks to it directly: no proxy,
 // and no third party sees the vault. Reads (head, tree, blob, commit, compare, log) and writes
 // (blobs, trees, commits, the ref update, new branches) through the Git Data API.
@@ -226,7 +226,7 @@ export function createRemote({ owner, repo, branch = "main", token, fetch: fetch
 
   /**
    * A commit of `files` ({path: text}) on `parent`, whose tree is `baseTree`: one blob per file,
-   * then the tree, then the commit (§3). The branch doesn't move. Returns `{ sha, tree, blobs }`.
+   * then the tree, then the commit (docs/sync.md). The branch doesn't move. Returns `{ sha, tree, blobs }`.
    */
   remote.makeCommit = async (parent, baseTree, files, message) => {
     const paths = Object.keys(files);

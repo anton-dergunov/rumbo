@@ -1,4 +1,4 @@
-// The build obeys the update and offline rules of docs/plans/real-app.md §2
+// The build obeys the update and offline rules of docs/architecture.md
 // (after vim-wilds/tests/pwa-build.test.mjs and calorie-logger/scripts/verify-pwa.py).
 
 import { test } from "node:test";
